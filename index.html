@@ -70,7 +70,7 @@
                 <p class="count">3</p>
                 <span class="fab">+</span>
               </div>
-              <p class="pane-cap"><b>Golden</b><code>macos-aarch64</code></p>
+              <p class="pane-cap"><b>Golden</b><code>macos-27-aarch64</code></p>
             </li>
             <li class="pane candidate">
               <div class="shot" aria-hidden="true">
@@ -79,7 +79,7 @@
                 <p class="count">4</p>
                 <span class="fab">+</span>
               </div>
-              <p class="pane-cap"><b>Candidate</b><code>linux-x86_64</code></p>
+              <p class="pane-cap"><b>Candidate</b><code>linux-ubuntu26.04-x86_64</code></p>
             </li>
             <li class="pane diff">
               <div class="shot" aria-hidden="true">
@@ -175,8 +175,8 @@ screenshots:
         <div class="compare-head" aria-hidden="true"><span>Without gleon</span><span>With gleon</span></div>
         <dl>
           <div class="compare-row">
-            <dt>A golden from macOS fails on Linux. Each operating system draws fonts differently.</dt>
-            <dd>Each golden records the platform that made it. gleon compares text strictly on that platform and ignores text on other platforms. Layout stays exact. You can update goldens on each operating system, without Docker.</dd>
+            <dt>A golden from macOS fails on Linux, or on the next macOS. Each operating system, and each version of it, draws fonts differently.</dt>
+            <dd>Each golden records the platform that made it: the operating system, its version and the processor. gleon compares text strictly on that platform and ignores text on other platforms, also on another version of the same operating system. Layout stays exact. You can update goldens on each operating system, without Docker.</dd>
           </div>
           <div class="compare-row">
             <dt>A threshold of 1% lets a missing icon pass on a large screen.</dt>
@@ -213,7 +213,7 @@ screenshots:
           </div>
 <pre class="code"><code><span class="comment"># .gleon/gleon.yaml</span>
 baselines: goldens
-fallback_platform: macos-aarch64
+fallback_platform: macos-27-aarch64
 screenshots:
   - include: "**/test/**/*.png"
     mode: ssim <span class="comment"># or exact, pixel</span>
@@ -227,7 +227,7 @@ exclude:
           </div>
 <pre class="code wrap-lines"><code><span class="prompt">$ </span><span class="sel">gleon test -- flutter test</span>
 Run run-20261020T101500Z-1a2b3c4d: 128 case(s): 125 passed, <span class="fail">3 failed</span> (2 mismatch, 1 missing)
-  test/goldens/counter_3: Mismatch: 0.0167% (1 of 6000px) differ (.gleon/runs/latest/cases/macos-aarch64/test/goldens/counter_3.json)</code></pre>
+  test/goldens/counter_3: Mismatch: 0.0167% (1 of 6000px) differ (.gleon/runs/latest/cases/macos-27-aarch64/test/goldens/counter_3.json)</code></pre>
         </li>
         <li class="step">
           <div>
